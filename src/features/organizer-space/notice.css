@@ -1,0 +1,62 @@
+/* Action notices, bottom of the screen; a reversible action offers its undo here. */
+.org-toast-region {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-6);
+  z-index: var(--layer-modal);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 24px);
+}
+.org-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font: var(--type-body-sm);
+  box-shadow: var(--shadow-floating);
+}
+.org-toast.error {
+  background: var(--color-error);
+  color: var(--color-on-action);
+}
+.org-toast-action {
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: 9px;
+  /* contrast: over var(--color-action) */
+  background: rgb(255 255 255 / 0.16);
+  color: var(--color-on-action);
+  font: var(--type-label-sm);
+  cursor: pointer;
+}
+.org-toast-action:hover {
+  /* contrast: over var(--color-action) */
+  background: rgb(255 255 255 / 0.26);
+}
+.org-toast-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: rgb(255 255 255 / 0.8);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .org-toast {
+    animation: org-toast-in var(--motion-standard) var(--ease-out);
+  }
+}
+@keyframes org-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

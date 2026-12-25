@@ -1,0 +1,1314 @@
+/* Gabarit joueur de DESIGN.md pour le mode défis : colonne unique, barre du haut
+   fixe, scène, barre d'action collée en bas. Aucun seuil de fenêtre : la colonne
+   ne dépasse jamais --width-player. Les rôles viennent du socle. */
+.play-surface {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--width-player);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-inline: auto;
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.play-surface p,
+.play-surface h1,
+.play-surface h2,
+.play-surface h3 {
+  overflow-wrap: break-word;
+}
+.play-surface .play-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+.play-eyebrow {
+  display: block;
+  color: var(--color-muted);
+  font: var(--type-label-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Une colonne de grille prend par défaut la largeur de son mot le plus long : un
+   pseudo sans espace ferait déborder la page. Chaque grille à une colonne borne
+   donc sa colonne à la place disponible. */
+.play-bar,
+.join-form-heading,
+.joumble-join .join-intro,
+.play-waiting,
+.play-waiting > div,
+.play-outcome,
+.play-board,
+.play-rules,
+.play-review > div,
+.play-challenges,
+.play-section-heading,
+.joumble-participant .participant-tasks,
+.joumble-participant .task-top,
+.play-feedback,
+.joumble-participant .participant-footer,
+.play-exit-copy,
+.play-footer-actions,
+.play-recovery {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Barre du haut : nom de l'activité et phase, puis minuteur et score. Elle reste
+   à l'écran pendant le défilement. */
+.play-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-bar);
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-ink);
+}
+.play-bar-activity {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.play-bar-activity h1 {
+  flex: 1;
+  min-width: 0;
+  font: var(--type-label-lg);
+  letter-spacing: 0;
+  /* Dans la barre fixe, le titre remplit ses lignes : chaque ligne en moins rend
+     de la place à la scène. */
+  text-wrap: wrap;
+}
+.play-bar-activity .status {
+  flex-shrink: 0;
+}
+.play-bar-figures {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.play-bar .timer-display {
+  align-items: flex-start;
+}
+.play-bar .timer-value,
+.play-bar .timer-label {
+  text-align: start;
+}
+.play-bar-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+  color: var(--color-ink);
+  line-height: inherit;
+}
+.play-score-value {
+  font: var(--type-headline-md);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.play-score-value small {
+  font: var(--type-label-md);
+  color: var(--color-muted);
+}
+.play-bar-score > span {
+  font: var(--type-caption);
+  color: var(--color-muted);
+}
+.play-connection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+.play-connection p {
+  flex: 1;
+  min-width: 0;
+  font: var(--type-body-sm);
+  color: var(--color-warning);
+}
+.play-connection .button {
+  flex-shrink: 0;
+}
+
+/* Scène. */
+.play-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+  padding: var(--space-4) var(--space-4) var(--space-8);
+}
+.play-stage > * {
+  min-width: 0;
+}
+.play-stage :focus-visible {
+  scroll-margin-block: var(--space-24);
+}
+.play-stage .notice {
+  margin: 0;
+}
+.play-stage h2 {
+  font: var(--type-headline-sm);
+  letter-spacing: var(--letter-spacing-headline-sm);
+}
+
+/* Barre d'action : collée en bas, au-dessus de la zone sûre du téléphone. */
+.play-action-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--layer-bar);
+  display: flex;
+  padding: var(--space-3) var(--space-4)
+    calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-ink);
+}
+.play-action-bar .button {
+  flex: 1;
+  padding-inline: var(--space-4);
+}
+
+/* Entrée. */
+.joumble-join .join-form {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  gap: var(--space-4);
+}
+.join-form-heading {
+  display: grid;
+  gap: var(--space-2);
+}
+.joumble-join .join-form h1 {
+  font: var(--type-headline-md);
+  letter-spacing: var(--letter-spacing-headline-md);
+}
+.join-form-heading p,
+.join-code-help,
+.joumble-join .help {
+  font: var(--type-body-sm);
+}
+.join-preview-meta,
+.play-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  color: var(--color-muted);
+  font: var(--type-body-sm);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+.join-preview-meta > span,
+.play-identity > span {
+  min-width: 0;
+}
+.joumble-join .join-form .field {
+  margin: 0;
+}
+.joumble-join .bonus-rule {
+  margin: 0;
+}
+.join-change-code {
+  align-self: flex-start;
+}
+
+/* Étape du code : grand champ lisible de loin, repère de l'écran de la salle. */
+.joumble-join .join-lead {
+  margin: 0;
+  color: var(--color-muted);
+  font: var(--type-body-md);
+}
+.joumble-join .join-code-input {
+  min-height: 64px;
+  padding-inline: var(--space-4);
+  font: var(--type-headline-md);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.joumble-join .join-code-input::placeholder {
+  color: var(--color-border);
+  letter-spacing: 0.14em;
+}
+.join-screen-hint {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: var(--space-2) 0 0;
+}
+.join-screen {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--quiz-tile-ink);
+  color: #ffffff;
+}
+.join-screen-title {
+  font: var(--type-label-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+.join-screen-access {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+.join-screen-qr {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-tile);
+  background: #ffffff;
+  color: var(--quiz-tile-ink);
+}
+.join-screen-code {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--quiz-citrus);
+  color: var(--quiz-tile-ink);
+  font: var(--type-headline-sm);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  overflow-wrap: anywhere;
+}
+.join-screen-code small {
+  font: var(--type-label-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.join-screen-hint figcaption {
+  color: var(--color-muted);
+  font: var(--type-body-sm);
+}
+.joumble-join .join-organizer {
+  margin: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font: var(--type-body-sm);
+}
+.joumble-join .join-organizer a {
+  color: var(--color-ink);
+  font-weight: var(--font-weight-label);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .join-screen-code {
+    animation: join-code-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms both;
+  }
+}
+@keyframes join-code-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+.join-visibility {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-subtle);
+  color: var(--color-ink);
+}
+.join-visibility svg {
+  margin-top: var(--space-1);
+  color: var(--color-brand);
+}
+.join-visibility p {
+  font: var(--type-body-sm);
+}
+.joumble-join .join-intro {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+.joumble-join .join-intro > p {
+  margin: 0;
+  font: var(--type-body-md);
+}
+.joumble-join .join-intro .join-reassurance {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font: var(--type-body-sm);
+}
+.join-reassurance svg {
+  margin-top: var(--space-1);
+}
+.joumble-join .join-illustration {
+  width: 100%;
+  max-width: 240px;
+  margin: 0;
+}
+.join-footer {
+  color: var(--color-muted);
+  font: var(--type-body-sm);
+}
+.join-footer a,
+.play-footer-actions > a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--height-control);
+  font: var(--type-label-md);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Partie. */
+.play-waiting,
+.play-outcome,
+.play-board,
+.play-rules {
+  display: grid;
+  gap: var(--space-2);
+}
+.play-waiting > div {
+  display: grid;
+  gap: var(--space-2);
+}
+.play-waiting p,
+.play-outcome p {
+  font: var(--type-body-md);
+}
+.play-outcome p strong {
+  color: var(--color-ink);
+  font-weight: var(--font-weight-title);
+  font-variant-numeric: tabular-nums;
+}
+.play-waiting img {
+  width: 100%;
+  max-width: 160px;
+  margin: 0;
+}
+.play-review.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.play-review svg {
+  margin-top: var(--space-1);
+}
+.play-review > div {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.play-stage .play-review h2 {
+  font: var(--type-label-lg);
+  letter-spacing: 0;
+}
+.play-review p {
+  font: var(--type-body-sm);
+}
+.play-board > p,
+.play-rules p {
+  font: var(--type-body-sm);
+}
+.play-board .leaderboard {
+  margin: 0;
+}
+.play-rules .bonus-rule {
+  margin: 0;
+}
+.play-score-bonus {
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+.play-challenges {
+  display: grid;
+  gap: var(--space-3);
+}
+.play-section-heading {
+  display: grid;
+  gap: var(--space-1);
+}
+.play-challenges-note {
+  margin: 0;
+}
+
+/* Un défi par ligne, séparé du suivant par un filet. La ligne grandit avec sa
+   consigne, son état et le retour de l'organisateur. */
+.joumble-participant .participant-tasks {
+  display: grid;
+}
+.joumble-participant .participant-task {
+  display: grid;
+  grid-template-columns: var(--space-8) minmax(0, 1fr);
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  padding: var(--space-4) 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+.joumble-participant .participant-task:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+.joumble-participant .participant-task > * {
+  grid-column: 2;
+  min-width: 0;
+}
+.joumble-participant .step-number {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-8);
+  height: var(--space-8);
+  margin: 0;
+  padding: 0;
+  background: var(--color-surface-subtle);
+  color: var(--color-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  font: var(--type-label-md);
+  font-variant-numeric: tabular-nums;
+}
+.joumble-participant .task-top {
+  display: grid;
+  gap: var(--space-1);
+}
+.joumble-participant .task-top h3 {
+  font: var(--type-label-lg);
+  letter-spacing: 0;
+  /* Le titre s'aligne sur la pastille du numéro quand il tient sur une ligne. */
+  min-height: var(--space-8);
+  display: grid;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.joumble-participant .task-top p {
+  margin: 0;
+  font: var(--type-body-sm);
+  white-space: pre-wrap;
+}
+.joumble-participant .task-top p:empty {
+  display: none;
+}
+.play-task-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.joumble-participant .task-points {
+  margin: 0;
+  color: var(--color-ink);
+  font: var(--type-label-md);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.joumble-participant .task-points small {
+  font: inherit;
+  font-weight: var(--font-weight-text);
+  color: var(--color-muted);
+}
+.joumble-participant .task-status {
+  min-height: var(--space-6);
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  font: var(--type-label-sm);
+  max-width: 100%;
+}
+.joumble-participant .task-status.accepted {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+.joumble-participant .task-status.pending {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+.joumble-participant .task-status.refused {
+  background: var(--color-error-soft);
+  color: var(--color-error);
+}
+.play-feedback {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-subtle);
+  color: var(--color-ink);
+}
+.play-feedback > span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--type-label-sm);
+  color: var(--color-muted);
+}
+.play-feedback p {
+  color: var(--color-ink);
+  font: var(--type-body-sm);
+  white-space: pre-wrap;
+}
+.joumble-participant .participant-task > .button {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: var(--space-2);
+  padding-inline: var(--space-4);
+}
+
+/* Pied de scène : identité, conditions de retour, sortie, langue. */
+.joumble-participant .participant-footer {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+}
+.participant-name {
+  color: var(--color-ink);
+  font-weight: var(--font-weight-label);
+  overflow-wrap: break-word;
+}
+.play-exit-copy {
+  display: grid;
+  gap: var(--space-2);
+}
+.play-exit-copy p {
+  font: var(--type-body-sm);
+}
+.play-footer-actions {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+.play-footer-actions .button {
+  width: 100%;
+}
+.play-footer-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.play-recovery {
+  display: grid;
+  gap: var(--space-4);
+}
+.play-recovery h1 {
+  font: var(--type-headline-md);
+  letter-spacing: var(--letter-spacing-headline-md);
+}
+.play-recovery p {
+  font: var(--type-body-md);
+}
+
+.challenge-status-bar .play-bar-figures {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: center;
+}
+.challenge-status-bar .status {
+  justify-self: start;
+  max-width: 100%;
+  white-space: normal;
+}
+.challenge-status-bar .timer-display {
+  min-width: 0;
+}
+.challenge-status-bar .play-bar-score > span {
+  text-align: end;
+}
+.play-waiting:has(img) {
+  grid-template-columns: minmax(0, 1fr) var(--space-16);
+  align-items: center;
+}
+.play-waiting img {
+  max-width: 100%;
+}
+.challenge-identity h1 {
+  font: var(--type-headline-md);
+  text-wrap: balance;
+}
+.challenge-identity p {
+  margin-top: var(--space-1);
+  font: var(--type-label-md);
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+.challenge-progress label {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font: var(--type-label-md);
+}
+.challenge-progress progress {
+  width: 100%;
+  height: var(--space-2);
+  accent-color: var(--color-brand);
+}
+.challenge-lobby-roster ul {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: var(--space-2);
+  padding: 0;
+}
+.challenge-lobby-roster li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-subtle);
+  font: var(--type-label-sm);
+  animation: challenge-arrive var(--motion-pop) var(--ease-spring) both;
+  color: var(--color-ink);
+}
+.challenge-lobby-roster .own-entry {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+.challenge-lobby-roster .own-tag {
+  opacity: 0.8;
+}
+@keyframes challenge-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+.challenge-me {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.challenge-me > div {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.challenge-me strong {
+  font: var(--type-headline-sm);
+  overflow-wrap: anywhere;
+}
+.challenge-me-label {
+  color: var(--color-muted);
+  font: var(--type-label-sm);
+}
+.challenge-rank {
+  display: grid;
+  justify-items: center;
+  min-inline-size: var(--space-12);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface-subtle);
+  font: var(--type-headline-md);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  animation: challenge-arrive var(--motion-pop) var(--ease-spring) both;
+  color: var(--color-ink);
+}
+.challenge-rank[data-top] {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+.challenge-rank-label {
+  margin-block-end: 2px;
+  font: var(--type-label-sm);
+  opacity: 0.8;
+}
+.participant-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .challenge-lobby-roster li,
+  .challenge-rank {
+    animation: none;
+  }
+}
+.challenge-final-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+}
+.challenge-final-facts div {
+  flex: 1;
+  min-width: min-content;
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-subtle);
+  color: var(--color-ink);
+}
+.challenge-final-facts dt {
+  font: var(--type-label-sm);
+  color: var(--color-muted);
+}
+.challenge-final-facts dd {
+  margin: var(--space-1) 0 0;
+  font: var(--type-headline-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.joumble-participant.play-stage {
+  gap: var(--space-8);
+  padding-block-start: var(--space-6);
+}
+.joumble-participant .challenge-identity h1 {
+  font: var(--type-headline-md);
+  letter-spacing: var(--letter-spacing-headline-md, -0.01em);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.joumble-participant .challenge-identity p {
+  margin-block-start: var(--space-2);
+}
+.joumble-participant .play-section-heading,
+.joumble-participant .task-top {
+  gap: var(--space-2);
+}
+.joumble-participant .play-section-heading h2,
+.joumble-participant .play-board h2,
+.joumble-participant .play-outcome h2,
+.joumble-participant .play-waiting h2 {
+  font: var(--type-headline-md);
+  letter-spacing: var(--letter-spacing-headline-md);
+}
+.joumble-participant .participant-task {
+  padding-block: var(--space-6);
+  row-gap: var(--space-3);
+}
+.joumble-participant .task-top h3 {
+  font: var(--type-headline-sm);
+  letter-spacing: var(--letter-spacing-headline-sm);
+}
+.joumble-participant .task-top p,
+.joumble-participant .play-feedback p {
+  font: var(--type-body-md);
+}
+.joumble-participant .play-board,
+.joumble-participant .play-outcome,
+.joumble-participant .play-waiting > div {
+  gap: var(--space-3);
+}
+.joumble-participant .challenge-lobby-roster ul {
+  margin-block: var(--space-3) 0;
+}
+.joumble-participant .challenge-lobby-roster li {
+  font: var(--type-label-md);
+}
+.joumble-participant .leaderboard .player-name {
+  overflow-wrap: anywhere;
+}
+.joumble-participant .leaderboard .points {
+  font: var(--type-headline-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Entrée rapide depuis le QR code : tout tient dans l'écran du téléphone. */
+.joumble-join[data-quick] {
+  padding-block-start: var(--space-4);
+}
+.joumble-join[data-quick] .join-form {
+  gap: var(--space-5, 20px);
+}
+.joumble-join[data-quick] .join-form h1 {
+  display: -webkit-box;
+  overflow: hidden;
+  font: var(--type-headline-sm);
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.join-preview-meta .join-change-code {
+  min-height: 0;
+  padding: 0;
+  color: var(--color-action);
+  font: var(--type-label-md);
+}
+
+/* Écran d'attente : la personne, l'état, la salle, deux phrases. */
+.wait-screen {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-4) var(--space-2);
+  text-align: center;
+}
+.wait-avatar {
+  display: inline-grid;
+  padding: 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-action);
+  animation: wait-float 3.2s ease-in-out infinite;
+  color: var(--color-on-action);
+}
+.wait-avatar .avatar {
+  --avatar-size: 112px;
+  box-shadow: 0 0 0 4px var(--color-surface-subtle);
+}
+@keyframes wait-float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.wait-screen h1 {
+  font: var(--type-headline-md);
+  overflow-wrap: anywhere;
+}
+.wait-status {
+  max-width: 30ch;
+  color: var(--color-muted);
+  font: var(--type-body-md);
+}
+.wait-dot {
+  display: inline-block;
+  margin-inline-end: var(--space-2);
+  vertical-align: 0.15em;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-success);
+  animation: wait-pulse 1.6s ease-in-out infinite;
+  /* contrast: no text */
+}
+@keyframes wait-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+.wait-room {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font: var(--type-label-md);
+  color: var(--color-ink);
+}
+.wait-stack {
+  display: inline-flex;
+}
+.wait-stack .avatar {
+  box-shadow: 0 0 0 2px var(--color-surface);
+}
+.wait-stack .avatar + .avatar {
+  margin-inline-start: -8px;
+}
+.wait-how {
+  display: grid;
+  gap: var(--space-2);
+  inline-size: 100%;
+  margin-block-start: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  text-align: start;
+  color: var(--color-ink);
+}
+.wait-how h2 {
+  font: var(--type-label-md);
+}
+.wait-how p {
+  color: var(--color-muted);
+  font: var(--type-body-sm);
+}
+
+/* En jeu : le titre de l'activité tient sur une ligne discrète. */
+.joumble-participant .challenge-title {
+  overflow: hidden;
+  color: var(--color-muted);
+  font: var(--type-label-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.joumble-participant .challenge-identity .challenge-me {
+  margin-block-start: var(--space-2);
+}
+.joumble-participant.play-stage {
+  gap: var(--space-6);
+}
+.play-footer-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-muted);
+  font: var(--type-body-sm);
+}
+.play-leave-confirm {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  animation: join-step-in var(--motion-standard) var(--ease-out) both;
+  color: var(--color-ink);
+}
+.play-leave-confirm p {
+  font: var(--type-body-sm);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wait-avatar,
+  .wait-dot,
+  .play-leave-confirm {
+    animation: none;
+  }
+}
+
+/* Défis en cartes : titre et points à gauche, geste « C'est fait » à droite. */
+.joumble-participant .participant-tasks {
+  gap: var(--space-2);
+}
+.joumble-participant .participant-task {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface);
+  animation: challenge-arrive var(--motion-pop) var(--ease-out) both;
+  color: var(--color-ink);
+}
+.joumble-participant .participant-task:last-child {
+  border-bottom: 2px solid var(--color-border);
+}
+.joumble-participant .participant-task.pending {
+  border-color: color-mix(in srgb, var(--color-warning) 45%, transparent);
+  background: var(--color-warning-soft);
+  color: var(--color-ink);
+}
+.joumble-participant .participant-task.accepted {
+  border-color: color-mix(in srgb, var(--color-success) 40%, transparent);
+  background: var(--color-success-soft);
+  color: var(--color-ink);
+}
+.joumble-participant .participant-task.refused {
+  border-color: color-mix(in srgb, var(--color-error) 40%, transparent);
+}
+.joumble-participant .participant-task > * {
+  grid-column: 2;
+}
+.joumble-participant .participant-task .step-number {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-full);
+  font: var(--type-label-sm);
+}
+.joumble-participant .participant-task .task-top h3 {
+  min-height: 0;
+  font: var(--type-label-lg);
+}
+.joumble-participant .participant-task .task-top p {
+  font: var(--type-body-sm);
+}
+.joumble-participant .participant-task .play-feedback,
+.joumble-participant .participant-task > .help {
+  grid-column: 2 / -1;
+}
+.joumble-participant .participant-task > .button.task-done {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  width: auto;
+  margin: 0;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+.joumble-participant .participant-task.accepted .task-top h3 {
+  color: var(--color-muted);
+}
+.joumble-participant .play-section-heading h2 {
+  font: var(--type-headline-sm);
+}
+.joumble-participant .challenge-progress progress {
+  height: 6px;
+  border-radius: var(--radius-full);
+}
+.play-bar-figures {
+  position: relative;
+}
+.play-time-added {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-2));
+  inset-inline-start: 50%;
+  z-index: var(--layer-overlay);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font: var(--type-label-md);
+  white-space: nowrap;
+  translate: -50% 0;
+  animation: croom-added 4.5s var(--ease-out) both;
+}
+@keyframes croom-added {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.7);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0) scale(1.06);
+  }
+  16% {
+    transform: scale(1);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .play-time-added {
+    animation: none;
+  }
+}
+
+/* Décision de l'organisateur : fenêtre qu'on ne peut pas manquer. */
+.review-notice-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-modal);
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  padding: var(--space-4);
+  padding-block-end: calc(var(--space-4) + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  animation: review-fade var(--motion-standard) ease both;
+  /* contrast: no text */
+}
+@keyframes review-fade {
+  from {
+    opacity: 0;
+  }
+}
+.review-notice {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  inline-size: min(100%, 420px);
+  padding: var(--space-6) var(--space-5, 20px) var(--space-5, 20px);
+  border-radius: var(--radius-hero);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+  text-align: center;
+  animation: review-rise var(--motion-pop) var(--ease-spring) both;
+  color: var(--color-ink);
+}
+@keyframes review-rise {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.94);
+  }
+}
+.review-notice-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 64px;
+  block-size: 64px;
+  border-radius: var(--radius-full);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  animation: review-icon var(--motion-pop) var(--ease-spring) 120ms both;
+}
+.review-notice[data-status="refused"] .review-notice-icon {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+.review-notice-icon svg {
+  inline-size: 34px;
+  block-size: 34px;
+}
+@keyframes review-icon {
+  from {
+    transform: scale(0.2) rotate(-30deg);
+  }
+}
+.review-notice h2 {
+  font: var(--type-headline-md);
+}
+.review-notice-task {
+  color: var(--color-muted);
+  font: var(--type-body-md);
+  overflow-wrap: anywhere;
+}
+.review-notice-points {
+  color: var(--color-success);
+  font: var(--type-headline-lg);
+  font-variant-numeric: tabular-nums;
+}
+.review-notice-points small {
+  font: var(--type-label-md);
+}
+.review-notice-feedback {
+  display: grid;
+  gap: var(--space-1);
+  inline-size: 100%;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface-subtle);
+  text-align: start;
+  color: var(--color-ink);
+}
+.review-notice-feedback span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-muted);
+  font: var(--type-label-sm);
+}
+.review-notice-feedback svg {
+  inline-size: 16px;
+  block-size: 16px;
+}
+.review-notice-feedback p {
+  font: var(--type-body-md);
+  white-space: pre-wrap;
+}
+.review-notice-hint {
+  color: var(--color-muted);
+  font: var(--type-body-sm);
+}
+.review-notice-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--space-2);
+  inline-size: 100%;
+  margin-block-start: var(--space-2);
+}
+
+/* Historique des retours, replié par défaut. */
+.play-decisions {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.play-decisions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-block-size: var(--height-control);
+  padding: var(--space-3) var(--space-4);
+  font: var(--type-label-md);
+  cursor: pointer;
+}
+.play-decisions-count {
+  min-inline-size: 24px;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-subtle);
+  text-align: center;
+  color: var(--color-ink);
+}
+.play-decisions ol {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-4);
+  list-style: none;
+}
+.play-decisions li {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-tile);
+  background: var(--color-success-soft);
+  color: var(--color-ink);
+}
+.play-decisions li[data-status="refused"] {
+  background: var(--color-warning-soft);
+  color: var(--color-ink);
+}
+.play-decision-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--type-label-md);
+}
+.play-decisions li[data-status="accepted"] .play-decision-head svg {
+  color: var(--color-success);
+}
+.play-decisions li[data-status="refused"] .play-decision-head svg {
+  color: var(--color-warning);
+}
+.play-decisions li p {
+  font: var(--type-body-sm);
+  white-space: pre-wrap;
+}
+.play-decisions li small {
+  color: var(--color-muted);
+  font: var(--type-caption);
+}
+.joumble-participant .participant-task:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-notice-layer,
+  .review-notice,
+  .review-notice-icon {
+    animation: none;
+  }
+}
+.play-surface form .legal-note {
+  margin-top: var(--space-2);
+}

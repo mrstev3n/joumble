@@ -1,0 +1,300 @@
+/* Aide de Joumble : lien contextuel, panneau latéral, guides de premier usage,
+   pages du centre d'aide. Rôles du socle uniquement : le thème du quiz les
+   redéfinit sur le téléphone, sans règle de plus ici. */
+
+/* Panneau latéral */
+.help-panel {
+  width: min(440px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-floating);
+}
+.help-panel[open] {
+  display: flex;
+  flex-direction: column;
+}
+.help-panel::backdrop {
+  /* contrast: no text */
+  background: rgb(20 22 21 / 0.48);
+}
+.help-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+.help-panel-head p {
+  margin: 0;
+  font: var(--type-label-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+}
+.help-panel-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: var(--space-6);
+}
+.help-panel-title {
+  margin: 0 0 var(--space-4);
+  font: var(--type-headline-md);
+  letter-spacing: var(--letter-spacing-headline-md);
+  text-wrap: balance;
+}
+.help-panel-foot {
+  padding: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+.help-panel-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--height-control);
+  font: var(--type-label-md);
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .help-panel[open] {
+    animation: help-panel-in var(--motion-standard) var(--ease-out);
+  }
+}
+@keyframes help-panel-in {
+  from {
+    transform: translateX(var(--space-6));
+    opacity: 0;
+  }
+}
+
+/* Texte d'un article, dans le panneau comme dans le centre d'aide */
+.help-article {
+  font: var(--type-body-md);
+  overflow-wrap: break-word;
+}
+.help-article :where(h2, h3) {
+  margin: var(--space-8) 0 var(--space-2);
+  font: var(--type-headline-sm);
+  letter-spacing: var(--letter-spacing-headline-sm);
+  text-wrap: balance;
+  scroll-margin-top: var(--space-6);
+}
+.help-article .help-panel-title {
+  margin-top: 0;
+}
+.help-article :where(p, ul) {
+  max-width: 65ch;
+  margin: 0 0 var(--space-3);
+}
+.help-article ul {
+  padding-left: var(--space-6);
+}
+.help-article li + li {
+  margin-top: var(--space-1);
+}
+.help-article a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.help-article :where(h2, h3):focus {
+  outline: none;
+}
+
+/* Guides de premier usage */
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-3) var(--space-6);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.guide[data-placement="floating"] {
+  position: fixed;
+  z-index: var(--layer-overlay);
+  inset-inline-end: var(--space-6);
+  inset-block-end: var(--space-6);
+  width: min(380px, calc(100vw - 2 * var(--space-4)));
+  max-height: calc(100dvh - 2 * var(--space-6));
+  overflow-y: auto;
+  box-shadow: var(--shadow-floating);
+}
+.guide[data-placement="inline"] {
+  width: 100%;
+}
+@media (max-width: 599.98px) {
+  .guide[data-placement="floating"] {
+    inset-inline: var(--space-4);
+    inset-block-end: var(--space-4);
+    width: auto;
+  }
+}
+.guide-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.guide-count {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  font: var(--type-label-sm);
+  color: var(--color-muted);
+}
+.guide-count span {
+  font-variant-numeric: tabular-nums;
+}
+.guide-close {
+  margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) 0 0;
+}
+.guide-title {
+  margin: 0 0 var(--space-1);
+  font: var(--type-headline-sm);
+  letter-spacing: var(--letter-spacing-headline-sm);
+  text-wrap: balance;
+}
+.guide-text {
+  margin: 0;
+  font: var(--type-body-md);
+}
+.guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.guide-target {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide {
+    animation: guide-in var(--motion-standard) var(--ease-out);
+  }
+}
+@keyframes guide-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+}
+@media (forced-colors: active) {
+  .guide-target {
+    outline-color: Highlight;
+  }
+}
+
+/* Centre d'aide, dans le cadre des pages d'information */
+.help-center {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.help-search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font: var(--type-label-md);
+}
+.help-search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.help-search-field svg {
+  position: absolute;
+  inset-inline-start: var(--space-3);
+  color: var(--color-muted);
+  pointer-events: none;
+}
+.help-search-field input {
+  width: 100%;
+  min-height: var(--height-control);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-8);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: var(--type-body-md);
+}
+.marketing .help-search-count:empty {
+  display: none;
+}
+.marketing .help-center h2 {
+  margin-top: 0;
+}
+.help-list,
+.help-guide-list,
+.help-related ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.help-list li {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.help-list a {
+  font: var(--type-label-lg);
+  color: var(--color-ink);
+}
+.marketing .help-list p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-muted);
+}
+.help-guide-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.help-guide-list li > span {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1 1 16rem;
+}
+.help-guide-list small {
+  font: var(--type-body-sm);
+  color: var(--color-muted);
+}
+.help-guides-status:empty {
+  display: none;
+}
+.help-summary {
+  font: var(--type-body-lg);
+}
+.help-related {
+  max-width: 720px;
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+.help-related li + li {
+  margin-top: var(--space-2);
+}
+.help-back {
+  color: inherit;
+}
+
+/* Les réglages de l'organisateur reçoivent la même liste dans un panneau. */
+.org-panel.help-guides .help-guide-list {
+  margin-block: var(--space-3);
+}

@@ -1,0 +1,12 @@
+/* Le quiz reprend l'avatar commun (src/ui/avatar) ; seule la mise en page de l'identité reste ici. */
+.quiz-identity {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  gap: var(--space-2);
+}
+.quiz-identity > bdi {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

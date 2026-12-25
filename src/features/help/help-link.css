@@ -1,0 +1,32 @@
+/* Lien vers un article d'aide, chargé avec le lien partout où il paraît. */
+.help-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font: var(--type-label-md);
+  color: var(--color-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.help-link:hover {
+  color: var(--color-ink);
+}
+.help-link.is-icon {
+  justify-content: center;
+  min-width: var(--height-control);
+  min-height: var(--height-control);
+  border-radius: var(--radius-full);
+  text-decoration: none;
+}
+.help-link.is-icon:hover {
+  background: var(--color-surface-subtle);
+  color: var(--color-ink);
+}
+
+/* Titre suivi de son lien d'aide, sur la même ligne tant qu'il y a la place. */
+.help-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-1);
+}

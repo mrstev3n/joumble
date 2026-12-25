@@ -1,0 +1,10 @@
+.legal-note {
+  margin: 0;
+  color: var(--color-muted);
+  font: var(--type-body-sm);
+}
+.legal-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

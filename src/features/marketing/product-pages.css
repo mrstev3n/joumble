@@ -1,0 +1,150 @@
+/* Fonctionnement, Cas d'utilisation, Questions : pages produit du site. */
+.mk-info-body.is-wide {
+  max-width: none;
+}
+.mk-info-body.is-wide > p,
+.mk-info-body.is-wide > h2 {
+  max-width: 720px;
+}
+
+/* Déroulé d'une partie */
+.mk-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mk-space-4);
+  margin: var(--mk-space-4) 0 var(--mk-space-8);
+  padding: 0;
+  list-style: none;
+}
+.mk-step {
+  display: flex;
+  gap: var(--mk-space-4);
+  padding: var(--mk-space-6);
+  border: 1px solid var(--mk-line);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface);
+  color: var(--mk-ink);
+}
+.mk-step-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+  font-size: 14px;
+  font-weight: 650;
+}
+.marketing .mk-step h3 {
+  margin: 4px 0 var(--mk-space-2);
+  font-size: 16px;
+  font-weight: 650;
+}
+.marketing .mk-info-body .mk-step p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Défis ou quiz : le lecteur compare, d'où le tableau. */
+.mk-compare-wrap {
+  max-width: 720px;
+  margin: var(--mk-space-4) 0 var(--mk-space-8);
+  overflow-x: auto;
+}
+.mk-compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.mk-compare th,
+.mk-compare td {
+  padding: var(--mk-space-3) var(--mk-space-4) var(--mk-space-3) 0;
+  border-bottom: 1px solid var(--mk-line);
+  text-align: left;
+  vertical-align: top;
+  color: var(--mk-text);
+}
+.mk-compare thead th,
+.mk-compare tbody th {
+  color: var(--mk-ink);
+  font-weight: 600;
+}
+
+/* Cas d'utilisation : une illustration et son texte, en alternance. */
+.mk-case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--mk-space-12);
+  padding-block: var(--mk-space-12);
+  border-bottom: 1px solid var(--mk-line);
+}
+.mk-case:nth-of-type(even) .mk-case-art {
+  order: 2;
+}
+.marketing .mk-info-body .mk-case h2 {
+  margin-top: 0;
+  font-size: 22px;
+}
+.mk-case-art {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  padding: var(--mk-space-8);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface-subtle);
+  color: var(--mk-ink);
+}
+
+/* Questions : la liste occupe toute la colonne. */
+.marketing .mk-faq.mk-faq-page {
+  display: block;
+  margin-top: 0 !important;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Invitation finale */
+.mk-next {
+  max-width: 720px;
+  margin-top: var(--mk-space-12);
+  padding: var(--mk-space-8);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface-subtle);
+  color: var(--mk-ink);
+}
+.marketing .mk-info-body .mk-next h2 {
+  margin-top: 0;
+}
+.mk-next-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mk-space-6);
+  margin-top: var(--mk-space-4);
+}
+.marketing .mk-info-body .mk-next-actions .mk-button {
+  text-decoration: none;
+}
+.mk-next-link {
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .mk-steps {
+    grid-template-columns: 1fr;
+  }
+  .mk-case {
+    grid-template-columns: 1fr;
+    gap: var(--mk-space-6);
+  }
+  .mk-case:nth-of-type(even) .mk-case-art {
+    order: 0;
+  }
+  .mk-case-art {
+    min-height: 0;
+    padding: var(--mk-space-6) var(--mk-space-4) var(--mk-space-12);
+  }
+}

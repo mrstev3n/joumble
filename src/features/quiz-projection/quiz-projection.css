@@ -1,0 +1,1468 @@
+.quiz-projection .room-question,
+.quiz-projection .room-reveal {
+  padding-block: var(--space-2);
+}
+.quiz-projection .room-question h1,
+.quiz-projection .room-reveal h1 {
+  margin-block-end: var(--space-6);
+}
+.quiz-projection .room-question > p {
+  color: var(--color-inverse-muted);
+  margin-block-end: var(--space-2);
+}
+.quiz-projection .room-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.quiz-projection .room-choice {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-inverse-raised);
+  border: 1px solid var(--color-inverse-border);
+  border-radius: var(--radius-panel);
+  break-inside: avoid;
+  font-size: clamp(var(--font-size-24), 3.4dvh, var(--font-size-48));
+  color: var(--color-on-inverse);
+}
+.quiz-projection .room-choice bdi {
+  font-weight: var(--font-weight-label);
+  line-height: var(--line-height-headline-sm);
+}
+.quiz-projection .room-choice > strong {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: var(--height-control);
+  aspect-ratio: 1;
+  border-radius: var(--radius-control);
+  background: var(--color-inverse-accent);
+  color: var(--color-inverse);
+}
+.quiz-projection .room-choice > div {
+  min-width: 0;
+  flex: 1;
+}
+.quiz-projection .room-reveal {
+  min-height: 100%;
+  align-content: safe center;
+}
+.quiz-projection .room-reveal h1 {
+  font: var(--type-headline-md);
+  font-size: var(--room-title);
+  color: var(--color-on-inverse);
+}
+.quiz-projection .room-reveal-label {
+  margin: 0 0 var(--space-2);
+  color: var(--color-inverse-accent);
+  font: var(--type-label-md);
+  font-size: var(--room-body);
+}
+.quiz-projection .room-reveal p {
+  max-width: 55ch;
+}
+.quiz-projection .room-correct {
+  margin-block: var(--space-6);
+}
+.quiz-projection .room-correct h2 {
+  color: var(--color-inverse-accent);
+  font-size: var(--room-title);
+}
+.quiz-projection .room-reveal p {
+  font-weight: var(--font-weight-text);
+  line-height: var(--line-height-body-sm);
+}
+.quiz-projection .quiz-media {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.quiz-projection .quiz-image {
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+  break-inside: avoid;
+}
+.quiz-projection .quiz-image img {
+  display: block;
+  max-width: 100%;
+  height: 13dvh;
+  object-fit: contain;
+}
+.quiz-projection .room-question > .quiz-media {
+  margin-block-end: var(--space-3);
+}
+.quiz-projection .room-question-long h1 {
+  font-size: var(--font-size-32);
+  line-height: var(--line-height-headline-md);
+  text-wrap: wrap;
+}
+.quiz-projection .room-question-long .room-choices {
+  display: block;
+}
+.quiz-projection .room-question-long .room-choice {
+  display: block;
+  break-inside: auto;
+  margin-block: var(--space-2);
+}
+.quiz-projection .room-question-long .room-choice > strong {
+  display: inline;
+  margin-inline-end: var(--space-3);
+  background: transparent;
+  color: var(--color-inverse-accent);
+}
+.quiz-projection .room-question-long .room-choice > div {
+  display: inline;
+}
+@media (max-width: 599.98px) {
+  .quiz-projection .room-choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.quiz-room-lobby,
+.quiz-room-live,
+.quiz-room-main,
+.quiz-room-guests {
+  min-height: 0;
+  min-width: 0;
+}
+.quiz-room-lobby,
+.quiz-room-live {
+  height: 100%;
+  display: grid;
+  align-items: stretch;
+  gap: min(3vw, var(--space-12));
+}
+.quiz-room-lobby {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+.quiz-room-lobby.quiz-room-open {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.75fr) minmax(0, 1fr);
+}
+.quiz-room-lobby-title {
+  display: grid;
+  align-content: center;
+  gap: var(--space-6);
+}
+.quiz-room-lobby-title h1 {
+  font-size: clamp(var(--font-size-32), 5.8dvh, var(--font-size-64));
+  overflow-wrap: anywhere;
+}
+.quiz-room-lobby-title p {
+  max-width: 30ch;
+  line-height: var(--line-height-body-sm);
+}
+.quiz-room-lobby > .room-join,
+.quiz-room-invitation .room-join {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.quiz-room-lobby > .room-join {
+  align-self: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-panel);
+}
+.quiz-room-lobby .room-join .projection-qr {
+  width: min(100%, 35dvh);
+}
+.quiz-room-lobby .room-join > div:last-child {
+  width: 100%;
+  container-type: inline-size;
+}
+.quiz-room-lobby .room-join .projection-code {
+  margin-block: var(--space-1);
+  font-size: clamp(
+    var(--font-size-24),
+    min(6.5dvh, 17.5cqi),
+    var(--font-size-64)
+  );
+  white-space: nowrap;
+}
+.quiz-room-lobby .room-join p,
+.quiz-room-invitation .room-join p {
+  font-size: var(--room-body);
+  overflow-wrap: anywhere;
+}
+.quiz-room-guests {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--space-6);
+  padding: var(--space-6);
+  border-radius: var(--radius-panel);
+}
+.quiz-room-lobby > .room-join,
+.quiz-room-guests,
+.quiz-room-invitation {
+  background: var(--quiz-panel);
+  border: 1px solid var(--quiz-line);
+  color: var(--quiz-ink);
+}
+.quiz-room-guests ul {
+  padding: 0;
+  list-style: none;
+}
+.quiz-room-guests li {
+  background: var(--quiz-paper);
+  display: inline-flex;
+  vertical-align: top;
+  break-inside: avoid;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+  margin: 0 var(--space-2) var(--space-2) 0;
+  border-radius: var(--radius-full);
+  color: var(--quiz-ink);
+}
+.quiz-room-guests bdi {
+  min-width: 0;
+}
+.quiz-room-live {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* The invitation keeps room for the eight-character code and its title,
+ * whatever the projector width. */
+.quiz-room-with-invite {
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 20%);
+}
+.quiz-room-main > .room-message,
+.quiz-room-main > .room-results,
+.quiz-room-main > .room-pages {
+  height: 100%;
+}
+.quiz-room-invitation {
+  display: grid;
+  align-self: start;
+  align-content: start;
+  justify-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+}
+.quiz-room-invitation h2 {
+  font-size: var(--room-body);
+  text-align: center;
+  overflow-wrap: normal;
+}
+.quiz-room-invitation .room-join {
+  width: 100%;
+  gap: var(--space-3);
+}
+.quiz-room-invitation .room-join .projection-qr {
+  width: min(100%, 21dvh);
+}
+.quiz-room-invitation .room-join .projection-code {
+  margin-block: var(--space-1);
+  white-space: nowrap;
+  font-size: clamp(
+    var(--font-size-24),
+    min(4.2dvh, 2.3vw),
+    var(--font-size-48)
+  );
+}
+.quiz-projection .room-question h1 {
+  font-size: clamp(var(--font-size-48), 6.5dvh, var(--font-size-96));
+}
+.quiz-projection .room-choice .quiz-choice-symbol {
+  min-width: var(--height-control);
+  font-weight: var(--font-weight-title);
+}
+.quiz-projection .room-question:has(.room-choice:nth-child(5)) .room-choices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.quiz-projection .room-question:has(.room-choice:nth-child(5)) .room-choice {
+  padding: var(--space-2);
+  gap: var(--space-2);
+}
+.quiz-projection .room-question-long h1 {
+  font-size: var(--font-size-32);
+}
+.quiz-projection .room-avatar.quiz-avatar {
+  --quiz-avatar-size: var(--height-control);
+  --quiz-avatar-font: var(--room-body);
+  width: var(--quiz-avatar-size);
+  height: var(--quiz-avatar-size);
+  background: var(--avatar-fill, var(--quiz-silver));
+  color: var(--color-avatar-ink);
+}
+.quiz-projection .quiz-podium .room-avatar.quiz-avatar {
+  --quiz-avatar-size: clamp(var(--height-control-large), 8dvh, var(--space-24));
+  --quiz-avatar-font: clamp(var(--font-size-32), 4.8dvh, var(--font-size-64));
+}
+.quiz-projection .room-foot .quiz-sound {
+  font-size: var(--room-body);
+}
+@media (min-width: 600px) and (max-height: 800px) {
+  .quiz-projection .room-question {
+    padding-block: var(--space-1);
+  }
+  .quiz-projection .room-question .room-choice {
+    padding-block: var(--space-2);
+  }
+}
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .quiz-room-lobby.quiz-room-open {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .quiz-room-lobby-title {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 599.98px) {
+  .quiz-room-live,
+  .quiz-room-lobby,
+  .quiz-room-lobby.quiz-room-open,
+  .quiz-room-with-invite {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quiz-room-guests {
+    grid-template-rows: auto auto;
+  }
+  .quiz-room-lobby > .room-join {
+    width: 100%;
+    justify-self: start;
+  }
+  .quiz-projection .room-question:has(.room-choice:nth-child(5)) .room-choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quiz-room-invitation {
+    justify-items: start;
+  }
+}
+
+.quiz-room-countdown {
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+.quiz-countdown-digit {
+  color: var(--quiz-accent);
+  font-size: clamp(var(--font-size-64), 18dvh, 12rem);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-display-xl);
+  font-variant-numeric: tabular-nums;
+}
+.quiz-projection .room-correct .quiz-choice-symbol {
+  font-size: var(--room-body);
+}
+
+.quiz-projection[data-phase="results"] .quiz-podium,
+.quiz-projection[data-phase="finished"] .quiz-podium {
+  align-self: end;
+  gap: clamp(var(--space-3), 2.5vw, var(--space-8));
+}
+.quiz-projection .quiz-podium .room-place {
+  flex: 0 1 24rem;
+  max-inline-size: 30%;
+  gap: var(--space-2);
+}
+.quiz-projection .quiz-podium .room-avatar.quiz-avatar {
+  --quiz-avatar-size: clamp(
+    var(--height-control-large),
+    11dvh,
+    var(--space-24)
+  );
+  --quiz-avatar-font: clamp(var(--font-size-32), 6dvh, var(--font-size-64));
+}
+.quiz-projection .quiz-podium .room-plinth {
+  min-block-size: max(var(--height-control-large), 17dvh);
+}
+.quiz-projection .quiz-podium [data-rank="2"] .room-plinth {
+  min-block-size: max(var(--height-control-large), 23dvh);
+}
+.quiz-projection .quiz-podium [data-rank="1"] .room-plinth {
+  min-block-size: max(var(--height-control-large), 30dvh);
+}
+.quiz-projection .quiz-podium .podium-rank {
+  font-weight: var(--font-weight-display);
+  font-size: clamp(var(--font-size-32), 8dvh, var(--font-size-96));
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 599.98px) {
+  .quiz-projection .quiz-podium .room-place {
+    max-inline-size: none;
+  }
+  .quiz-projection .quiz-podium .room-plinth {
+    min-block-size: var(--height-control-large);
+  }
+  .quiz-projection .quiz-podium [data-rank="2"] .room-plinth,
+  .quiz-projection .quiz-podium [data-rank="1"] .room-plinth {
+    min-block-size: var(--height-answer);
+  }
+}
+
+/* Immersive question (lot E5). The question band on top, the image as large
+   as the screen allows in the middle between the timer and the answer count,
+   the answers as wide coloured tiles along the bottom. */
+.quiz-projection .room-question[data-layout] {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: min(2.5dvh, var(--space-6));
+  padding-block: 0;
+}
+.quiz-projection .room-question[data-layout="text"] {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.quiz-projection .room-question[data-layout="choices"] {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+/* A multiple-answer question adds its hint line above the answers. */
+.quiz-projection .room-question[data-layout]:has(> .room-question-hint) {
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+.quiz-projection .room-question[data-layout="text"]:has(> .room-question-hint) {
+  grid-template-rows: minmax(0, 1fr) auto auto;
+}
+.quiz-projection
+  .room-question[data-layout="choices"]:has(> .room-question-hint) {
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+}
+.quiz-projection .room-question[data-layout] h1 {
+  margin: 0;
+}
+.quiz-projection .room-question-band {
+  padding: min(2.2dvh, var(--space-6)) var(--space-8);
+  border-radius: var(--radius-panel);
+  background: var(--quiz-panel);
+  color: var(--quiz-ink);
+  text-align: center;
+}
+.quiz-projection .room-question[data-layout] .room-question-band {
+  font-size: clamp(var(--font-size-32), 5dvh, var(--font-size-64));
+  line-height: var(--line-height-headline-md);
+}
+.quiz-projection .room-question-mid {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(7rem, 13%) minmax(0, 1fr) minmax(7rem, 13%);
+  align-items: center;
+  gap: clamp(var(--space-4), 2.5vw, var(--space-8));
+}
+.quiz-projection .room-question-center {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+}
+.quiz-projection .room-question[data-layout="text"] .room-question-center h1 {
+  font-size: clamp(var(--font-size-48), 8dvh, var(--font-size-96));
+  text-align: center;
+}
+.quiz-projection .room-question-center .quiz-media {
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+.quiz-projection .room-question-center .quiz-image {
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+}
+.quiz-projection .room-question-center .quiz-image img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+.quiz-projection .room-question-center .quiz-image-cover img {
+  object-fit: cover;
+}
+.quiz-projection .room-question[data-layout="choices"] .room-question-center {
+  height: auto;
+}
+.quiz-projection
+  .room-question[data-layout="choices"]
+  .room-question-center
+  .quiz-image
+  img {
+  height: min(14dvh, 9rem);
+}
+.room-stage .room-question-timer.timer-display {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  aspect-ratio: 1;
+  width: min(100%, 17dvh);
+  margin: 0;
+  gap: 0;
+  /* The digits are sized from the ring itself, so they never spill out of
+     it when the column narrows. */
+  container-type: inline-size;
+  border: 1px solid var(--quiz-line);
+  border-radius: var(--radius-full);
+  background: var(--quiz-panel);
+  color: var(--quiz-ink);
+}
+.room-stage .room-question-timer .timer-value {
+  font-size: min(28cqi, var(--font-size-64));
+  line-height: 1;
+  text-align: center;
+}
+.room-stage .room-question-timer .timer-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.quiz-projection .room-question-count {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  text-align: center;
+}
+.quiz-projection .room-question-count strong {
+  color: var(--quiz-ink);
+  font-size: clamp(var(--font-size-32), 6dvh, var(--font-size-64));
+  font-weight: var(--font-weight-display);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.quiz-projection .room-question-count span {
+  max-width: 12ch;
+  overflow-wrap: normal;
+  color: var(--quiz-muted);
+}
+.quiz-projection .room-question[data-layout] .room-question-hint {
+  margin: 0;
+  text-align: center;
+}
+.quiz-projection .room-question[data-layout] .room-choices {
+  grid-auto-rows: 1fr;
+  min-height: 0;
+}
+.quiz-projection .room-question[data-layout] .room-choice {
+  min-height: clamp(var(--height-answer), 10dvh, 8rem);
+  padding: min(2dvh, var(--space-6)) clamp(var(--space-4), 2vw, var(--space-8));
+  border: 0;
+  font-size: clamp(var(--font-size-24), 3.6dvh, var(--font-size-48));
+}
+/* Picture answers: two columns for two or four, three for three, five or
+   six. The letter sits in the corner so the picture fills its whole tile,
+   and the timer shrinks to leave them the height. */
+.quiz-projection .room-question[data-layout="choices"] .room-choices {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.quiz-projection
+  .room-question[data-layout="choices"]
+  .room-choices:has(> :nth-child(3):last-child, > :nth-child(5)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.quiz-projection .room-question[data-layout="choices"] .room-question-timer {
+  width: min(100%, 11dvh);
+}
+.quiz-projection
+  .room-question[data-layout="choices"]
+  .room-question-count
+  strong {
+  font-size: clamp(var(--font-size-24), 4.5dvh, var(--font-size-48));
+}
+.quiz-projection .room-question[data-layout="choices"] .room-choice {
+  position: relative;
+  min-height: 0;
+  align-items: stretch;
+  padding: var(--space-2);
+  overflow: hidden;
+}
+/* Prefixed with the theme class to outrank its placement of the letter. */
+.quiz-theme.quiz-projection
+  .room-question[data-layout="choices"]
+  .room-choice
+  > .quiz-choice-symbol {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline-start: var(--space-3);
+  z-index: 1;
+}
+.quiz-projection .room-question[data-layout="choices"] .room-choice > div {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.quiz-projection .room-question[data-layout="choices"] .room-choice .quiz-media,
+.quiz-projection
+  .room-question[data-layout="choices"]
+  .room-choice
+  .quiz-image {
+  flex: 1;
+  min-height: var(--height-answer);
+  margin: 0;
+}
+.quiz-projection
+  .room-question[data-layout="choices"]
+  .room-choice
+  .quiz-image
+  img {
+  border-radius: var(--radius-control);
+  object-fit: contain;
+}
+@media (max-width: 599.98px) {
+  .quiz-projection .room-question[data-layout] {
+    height: auto;
+    grid-template-rows: none;
+  }
+  .quiz-projection .room-question-mid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .quiz-projection .room-question-center {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .quiz-projection .room-question[data-layout="choices"] .room-choice {
+    min-height: 9rem;
+  }
+}
+
+/* The room's pictures take the box the layout gives them, whatever their
+   own proportions: the box sets the size, the picture is fitted inside. */
+.quiz-projection .room-question[data-layout] .quiz-media {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.quiz-projection .room-question[data-layout] .quiz-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: var(--height-answer);
+}
+.quiz-projection .room-question[data-layout] .quiz-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+}
+@media (max-width: 599.98px) {
+  .quiz-projection
+    .room-question[data-layout]
+    .room-question-center
+    .quiz-image {
+    height: 40dvh;
+  }
+}
+
+/* Image display (lot E6). The frame of a tiled or blurred image takes the
+   image's proportions inside the space the layout gives it, so the tiles
+   cover the picture exactly. */
+.quiz-projection .room-question[data-layout="image"] .room-question-center {
+  container-type: size;
+}
+.quiz-projection .room-image-reveal,
+.quiz-projection .room-image-closed {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+}
+.quiz-projection .room-image-reveal[style*="--ratio"] {
+  width: min(100cqw, 100cqh * var(--ratio));
+  height: min(100cqh, 100cqw / var(--ratio));
+}
+.quiz-projection .room-image-reveal .quiz-image {
+  border-radius: 0;
+}
+.quiz-projection .room-image-reveal[data-display="blur"] img {
+  filter: blur(calc((1 - var(--reveal)) * 3rem));
+  /* Slightly enlarged so the blurred edges stay outside the frame. */
+  transform: scale(1.08);
+  transition: filter 1s linear;
+}
+.quiz-projection .room-image-tiles {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--tiles), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--tiles), minmax(0, 1fr));
+}
+.quiz-projection .room-image-tiles span {
+  border: 1px solid var(--quiz-line);
+  background: var(--quiz-panel);
+  color: var(--quiz-ink);
+  transition: opacity 0.4s ease-out;
+}
+.quiz-projection .room-image-tiles span[data-open] {
+  opacity: 0;
+}
+.quiz-projection .room-image-closed {
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  border: 1px solid var(--quiz-line);
+  background: var(--quiz-panel);
+  color: var(--quiz-muted);
+  font-size: clamp(var(--font-size-20), 3.5dvh, var(--font-size-48));
+  text-align: center;
+}
+.quiz-projection .room-reveal-image .quiz-media {
+  justify-content: start;
+}
+.quiz-projection .room-reveal-image .quiz-image {
+  place-items: start;
+}
+.quiz-projection .room-reveal-image .quiz-image img {
+  width: auto;
+  height: min(38dvh, 26rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .quiz-projection .room-image-reveal[data-display="blur"] img,
+  .quiz-projection .room-image-tiles span {
+    transition: none;
+  }
+}
+@media (max-width: 599.98px) {
+  .quiz-projection .room-question[data-layout="image"] .room-question-center {
+    container-type: normal;
+  }
+  .quiz-projection .room-image-reveal,
+  .quiz-projection .room-image-closed {
+    width: 100%;
+    height: 40dvh;
+  }
+  /* On a narrow screen the page scrolls: the frame keeps the image's
+     proportions across the full width. */
+  .quiz-projection .room-image-reveal[style*="--ratio"] {
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio);
+  }
+}
+/* Lot E7: the jokers played, under the answer count. */
+.quiz-projection .room-question-count .room-question-jokers {
+  margin-block-start: var(--space-2);
+  color: var(--quiz-ink);
+  font-weight: var(--font-weight-label);
+}
+/* Lot E9: the player on stage, a drawn phone in the right quarter. */
+.quiz-room-with-stage {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 25%);
+}
+.quiz-room-stage {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  justify-items: center;
+}
+.quiz-projection .stage-phone {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  width: min(100%, 24rem);
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  padding: var(--space-4);
+  border: 3px solid var(--quiz-control-line);
+  border-radius: var(--radius-hero);
+  color: var(--quiz-ink);
+  background: var(--quiz-paper);
+  overflow: hidden;
+}
+.quiz-projection .stage-phone-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+.quiz-projection .stage-phone-head strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(var(--font-size-16), 2.4dvh, var(--font-size-24));
+}
+.quiz-projection .stage-phone-badge {
+  grid-column: 1 / -1;
+  color: var(--quiz-muted);
+  font-size: clamp(var(--font-size-12), 1.8dvh, var(--font-size-16));
+}
+.quiz-projection .stage-phone-screen {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-height: 0;
+  overflow: hidden;
+  animation: quiz-stage-in 240ms ease-out;
+}
+.quiz-projection .stage-phone-eyebrow,
+.quiz-projection .stage-phone-joker {
+  margin: 0;
+  color: var(--quiz-muted);
+  font-size: clamp(var(--font-size-12), 1.8dvh, var(--font-size-16));
+}
+.quiz-projection .stage-phone-choices {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.quiz-theme.quiz-projection .stage-choice[data-choice-index] {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 2px solid transparent;
+  border-radius: var(--radius-control);
+  color: var(--choice-ink);
+  background: var(--choice-fill);
+  font-size: clamp(var(--font-size-14), 2.3dvh, var(--font-size-24));
+  font-weight: var(--font-weight-label);
+}
+.quiz-projection .stage-choice bdi {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.quiz-projection .stage-choice svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+.quiz-projection .stage-choice-letter {
+  font-weight: var(--font-weight-display);
+}
+.quiz-theme.quiz-projection .stage-choice[data-chosen] {
+  outline: 3px solid var(--quiz-ink);
+  outline-offset: 2px;
+}
+.quiz-projection .stage-choice[data-dim] {
+  opacity: 0.45;
+}
+.quiz-projection .stage-choice-mine {
+  grid-column: 2 / -1;
+  font-size: 0.8em;
+}
+.quiz-projection .stage-phone-status {
+  margin: 0;
+  font-size: clamp(var(--font-size-14), 2.2dvh, var(--font-size-20));
+  font-weight: var(--font-weight-label);
+}
+.quiz-projection .stage-phone-wait {
+  align-self: center;
+  margin: 0;
+  color: var(--quiz-muted);
+  text-align: center;
+  font-size: clamp(var(--font-size-14), 2.2dvh, var(--font-size-20));
+}
+.quiz-projection .stage-phone-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  font-size: clamp(var(--font-size-12), 1.8dvh, var(--font-size-16));
+  font-variant-numeric: tabular-nums;
+}
+.quiz-projection .stage-phone-practice {
+  color: var(--quiz-muted);
+}
+@keyframes quiz-stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quiz-projection .stage-phone-screen {
+    animation-name: quiz-stage-fade;
+  }
+}
+@keyframes quiz-stage-fade {
+  from {
+    opacity: 0;
+  }
+}
+/* Portrait or narrow screens: the phone comes under the game. */
+@media (max-aspect-ratio: 1/1), (max-width: 599.98px) {
+  .quiz-room-with-stage {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quiz-projection .stage-phone {
+    height: auto;
+  }
+}
+.quiz-projection .stage-phone-screen:has(> .stage-phone-wait) {
+  align-content: center;
+}
+
+/* Correction: every answer keeps its place, the right one stays in colour. */
+.quiz-theme.quiz-projection .room-reveal .room-choices {
+  margin-block: var(--space-6);
+}
+.quiz-theme.quiz-projection
+  .room-choice[data-choice-index][data-result="other"] {
+  background: var(--color-inverse-raised);
+  border-color: var(--color-inverse-border);
+  color: var(--color-inverse-muted);
+}
+.quiz-theme.quiz-projection
+  .room-choice[data-choice-index][data-result="correct"] {
+  border-color: var(--choice-ink);
+  outline: 3px solid var(--choice-fill);
+  outline-offset: 3px;
+}
+/* Poll: no answer is right, every choice keeps its colour and shows its share. */
+.quiz-projection .room-poll-share {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.quiz-projection .room-poll-bar {
+  display: block;
+  block-size: 8px;
+  max-inline-size: 100%;
+  border-radius: 4px;
+  background: var(--choice-ink);
+  color: var(--choice-fill);
+}
+.quiz-projection .room-choice-check {
+  flex: none;
+  width: var(--height-control);
+  height: var(--height-control);
+  color: inherit;
+}
+/* With an image, image and answers sit side by side on one screen. */
+.quiz-projection .room-reveal:has(> .room-reveal-image) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--space-8);
+  align-items: center;
+}
+.quiz-projection
+  .room-reveal:has(> .room-reveal-image)
+  > :not(.room-reveal-image, .room-choices) {
+  grid-column: 1 / -1;
+}
+.quiz-theme.quiz-projection
+  .room-reveal:has(> .room-reveal-image)
+  .room-choices {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+}
+.quiz-projection .room-reveal-image .quiz-image img {
+  max-height: 52dvh;
+  object-fit: contain;
+}
+@media (max-width: 999.98px) {
+  .quiz-projection .room-reveal:has(> .room-reveal-image) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.quiz-theme.quiz-projection .room-reveal .room-choice {
+  padding: var(--space-3) var(--space-4);
+  font-size: clamp(var(--font-size-20), 2.8dvh, var(--font-size-32));
+}
+.quiz-projection .room-reveal h1 {
+  margin-block-end: var(--space-4);
+}
+
+/* Types de questions : ordre, paires, réponses acceptées, nuage de mots.
+   Tiles, columns and lines come from quiz-types.css; the room scales them. */
+.quiz-projection.quiz-theme .room-typed {
+  font-size: var(--room-body);
+}
+.quiz-projection.quiz-theme .quiz-tile,
+.quiz-projection.quiz-theme .quiz-match-right {
+  font-size: clamp(var(--font-size-24), 3.2dvh, var(--font-size-48));
+}
+.quiz-projection.quiz-theme .quiz-match-item,
+.quiz-projection.quiz-theme .quiz-arrange-card {
+  min-height: clamp(var(--height-answer), 8dvh, 7rem);
+  padding: var(--space-3) var(--space-6);
+  gap: var(--space-4);
+}
+.quiz-projection.quiz-theme .quiz-arrange-reveal .quiz-arrange-card {
+  padding-inline: var(--space-6);
+}
+.quiz-projection.quiz-theme
+  :is(.quiz-tile, .quiz-match-badge)[data-choice-index]
+  .quiz-choice-symbol {
+  width: var(--height-control);
+  height: var(--height-control);
+}
+.quiz-projection.quiz-theme .quiz-arrange,
+.quiz-projection.quiz-theme .quiz-match-column {
+  gap: var(--space-4);
+}
+.quiz-projection.quiz-theme .quiz-arrange-row {
+  grid-template-columns: var(--space-12) minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.quiz-projection.quiz-theme .quiz-arrange-place {
+  color: var(--color-inverse-muted);
+  font: inherit;
+  font-weight: var(--font-weight-display);
+}
+.quiz-projection.quiz-theme .quiz-match,
+.quiz-projection.quiz-theme .quiz-match-row {
+  grid-template-columns: minmax(0, 1fr) var(--space-24) minmax(0, 1fr);
+}
+.quiz-projection.quiz-theme
+  .quiz-match-right
+  .quiz-match-badge[data-choice-index]
+  .quiz-choice-symbol {
+  width: var(--space-8);
+  height: var(--space-8);
+  font: inherit;
+  font-size: var(--font-size-20);
+  font-weight: var(--font-weight-display);
+}
+.quiz-projection.quiz-theme .quiz-match-line {
+  stroke-width: 6;
+}
+.quiz-projection.quiz-theme .quiz-match-line circle {
+  r: 9px;
+}
+.quiz-projection.quiz-theme .quiz-tile-bar {
+  block-size: var(--space-2);
+}
+.quiz-projection.quiz-theme .room-typed .quiz-poll-total {
+  margin-block-start: var(--space-4);
+  color: var(--color-inverse-muted);
+}
+.quiz-projection .room-typed .quiz-accepted {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+.quiz-projection .room-typed .quiz-accepted li {
+  padding: var(--space-2) var(--space-6);
+  border: 2px solid var(--color-on-inverse);
+  border-radius: var(--radius-full);
+  color: var(--color-on-inverse);
+  font-weight: var(--font-weight-title);
+}
+
+.quiz-projection.quiz-theme .quiz-match-text small {
+  font-size: 0.7em;
+}
+.quiz-projection.quiz-theme .room-typed .quiz-accepted li {
+  padding: var(--space-3) var(--space-8);
+  font-size: clamp(var(--font-size-32), 5dvh, var(--font-size-64));
+}
+/* The room never scrolls: the cloud keeps its proportions inside the
+   height left under the question. */
+.quiz-projection.quiz-theme .room-typed .quiz-cloud-art {
+  max-height: 60dvh;
+}
+.quiz-projection.quiz-theme .room-typed .quiz-cloud-more {
+  font-size: var(--room-body);
+}
+.quiz-projection.quiz-theme .room-typed .quiz-poll-total {
+  font-size: var(--room-body);
+}
+
+/* Windows that are not a large 16:9 screen. A word breaks only when it
+   cannot fit on a line by itself, never to squeeze a column; every zone
+   takes its size from the room the screen leaves it, so nothing spills
+   over the footer. */
+.quiz-projection.room-stage {
+  overflow-wrap: break-word;
+}
+.quiz-projection .quiz-room-main {
+  min-height: 0;
+}
+/* The question text follows the width of its column as well as the
+   height of the screen. */
+.quiz-projection .room-question[data-layout="text"] .room-question-center {
+  container-type: inline-size;
+}
+.quiz-projection .room-question[data-layout="text"] .room-question-center h1 {
+  font-size: clamp(var(--font-size-32), min(8dvh, 11cqi), var(--font-size-96));
+  max-width: 100%;
+  overflow-wrap: normal;
+}
+/* Set by the fitting in QuizProjection.tsx when a single word is wider
+   than the frame even at the smallest size. */
+.quiz-projection
+  .room-question[data-layout="text"]
+  .room-question-center
+  h1[data-fit="tight"] {
+  overflow-wrap: break-word;
+}
+/* The right answer: the letter and the text share one line. */
+.quiz-theme.quiz-projection .room-choice.quiz-correct-choice {
+  align-items: center;
+}
+.quiz-theme.quiz-projection
+  .room-choice.quiz-correct-choice
+  .quiz-choice-symbol {
+  align-self: center;
+}
+/* The context of the footer takes a line of its own rather than one word
+   per line beside the controls. */
+.quiz-projection .room-foot-context {
+  flex: 1 1 auto;
+}
+/* Leaderboards: the podium is measured against the space left between
+   the header and the footer. */
+@media (min-width: 600px) {
+  .quiz-projection .quiz-room-main:has(> .room-results) {
+    container-type: size;
+  }
+  .quiz-projection
+    .quiz-room-main
+    > .room-results
+    .quiz-podium
+    .room-avatar.quiz-avatar {
+    --quiz-avatar-size: clamp(
+      var(--height-control),
+      min(11dvh, 14cqh),
+      var(--space-24)
+    );
+    --quiz-avatar-font: clamp(
+      var(--font-size-24),
+      min(6dvh, 8cqh),
+      var(--font-size-64)
+    );
+  }
+  .quiz-projection .quiz-room-main > .room-results .quiz-podium .room-plinth {
+    min-block-size: max(var(--height-control), min(17dvh, 16cqh));
+  }
+  .quiz-projection
+    .quiz-room-main
+    > .room-results
+    .quiz-podium
+    [data-rank="2"]
+    .room-plinth {
+    min-block-size: max(var(--height-control), min(23dvh, 22cqh));
+  }
+  .quiz-projection
+    .quiz-room-main
+    > .room-results
+    .quiz-podium
+    [data-rank="1"]
+    .room-plinth {
+    min-block-size: max(var(--height-control-large), min(30dvh, 28cqh));
+  }
+  .quiz-projection .quiz-room-main > .room-results .podium-rank {
+    font-size: clamp(
+      var(--font-size-32),
+      min(8dvh, 12cqh),
+      var(--font-size-96)
+    );
+  }
+}
+/* Below a wide screen the invitation leaves the side column and becomes
+   a band under the game: the code and its address beside a smaller QR. */
+@media (min-width: 600px) and (max-width: 1099.98px) {
+  .quiz-room-with-invite {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .quiz-room-with-invite .quiz-room-invitation {
+    grid-template-columns: auto minmax(0, max-content);
+    grid-template-areas:
+      "qr title"
+      "qr text";
+    justify-content: center;
+    justify-items: start;
+    align-self: stretch;
+    align-content: center;
+    gap: var(--space-1) var(--space-6);
+    padding: var(--space-3) var(--space-6);
+  }
+  .quiz-room-with-invite .quiz-room-invitation h2 {
+    grid-area: title;
+    text-align: start;
+  }
+  .quiz-room-with-invite .quiz-room-invitation .room-join {
+    display: contents;
+  }
+  .quiz-room-with-invite .quiz-room-invitation .room-join .projection-qr {
+    grid-area: qr;
+    width: min(14dvh, 7rem);
+  }
+  .quiz-room-with-invite .quiz-room-invitation .room-join > div:last-child {
+    grid-area: text;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-4);
+    text-align: start;
+  }
+  .quiz-room-with-invite .quiz-room-invitation .room-join .projection-code {
+    margin: 0;
+    font-size: clamp(var(--font-size-24), 4dvh, var(--font-size-48));
+  }
+  /* Correction: the question recap follows the width too, so the answers
+     stay on the first page. */
+  .quiz-projection .room-reveal h1 {
+    font-size: clamp(
+      var(--font-size-24),
+      min(5.5dvh, 4.5vw),
+      var(--font-size-64)
+    );
+  }
+  .quiz-theme.quiz-projection .room-reveal .room-choices {
+    margin-block: var(--space-4);
+  }
+  /* Leaderboards: the following ranks get the room their names need. */
+  .quiz-projection .room-rank-layout:has(> .room-pages) {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  .quiz-projection .quiz-podium .room-name {
+    font-size: clamp(
+      var(--font-size-24),
+      min(3.5dvh, 3vw),
+      var(--font-size-48)
+    );
+  }
+  /* Lobby: the title on top, the invitation and the arrivals side by side,
+     the invitation laid out across so the QR keeps the height. */
+  .quiz-room-lobby,
+  .quiz-room-lobby.quiz-room-open {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .quiz-room-lobby:not(.quiz-room-open) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quiz-room-lobby-title {
+    grid-column: 1 / -1;
+    gap: var(--space-2);
+  }
+  .quiz-room-lobby-title p {
+    max-width: none;
+  }
+  .quiz-room-lobby > .room-join {
+    align-self: stretch;
+    justify-content: center;
+    padding: var(--space-4);
+  }
+  .quiz-room-lobby .room-join .projection-qr {
+    width: min(100%, 30dvh);
+  }
+}
+/* Low windows: the answers keep a control's height, and the game code
+   moves to the footer in place of the invitation band. */
+@media (min-width: 600px) and (max-height: 600px) {
+  .quiz-projection .room-question[data-layout] .room-choice {
+    min-height: var(--height-control);
+    padding-block: var(--space-1);
+    font-size: var(--font-size-24);
+  }
+  .quiz-projection .room-question[data-layout] .room-choices {
+    gap: var(--space-2);
+  }
+  .quiz-projection .room-reveal-label {
+    margin-block-end: 0;
+  }
+  .quiz-projection .room-reveal h1 {
+    margin-block-end: var(--space-2);
+  }
+  .quiz-theme.quiz-projection .room-reveal .room-choices {
+    gap: var(--space-2);
+    margin-block: var(--space-2);
+  }
+  .quiz-theme.quiz-projection .room-reveal .room-choice {
+    gap: var(--space-2);
+    padding-block: var(--space-1);
+  }
+  .quiz-projection .room-reveal .room-choice-check {
+    width: var(--space-8);
+    height: var(--space-8);
+  }
+  .quiz-projection .room-foot {
+    row-gap: var(--space-2);
+  }
+}
+.quiz-projection .room-foot-code:not([data-always]) {
+  display: none;
+}
+/* When the correction runs over two pages, the ring of the right answer
+   stays inside its tile so it never shows at the edge of the other page. */
+.quiz-theme.quiz-projection
+  .room-pages:has(.room-page-number)
+  .room-choice[data-result="correct"] {
+  outline: 0;
+}
+@media (min-width: 600px) and (max-width: 1099.98px) and (max-height: 600px) {
+  .quiz-room-with-invite {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .quiz-room-with-invite .quiz-room-invitation {
+    display: none;
+  }
+  .quiz-projection .room-foot-code:not([data-always]) {
+    display: inline;
+  }
+  /* Lobby in a low window: the QR sits beside the code so the invitation
+     keeps to the height left under the title. */
+  .quiz-room-lobby.quiz-room-open > .room-join {
+    flex-direction: row;
+    align-self: stretch;
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+  .quiz-room-lobby.quiz-room-open .room-join .projection-qr {
+    flex: none;
+    width: min(40%, 30dvh);
+  }
+  .quiz-room-lobby.quiz-room-open .room-join > div:last-child {
+    min-width: 0;
+  }
+  .quiz-room-lobby.quiz-room-open .quiz-room-guests {
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+}
+/* A leaderboard in a low window cannot hold the podium, the following
+   ranks and the tie rule on one screen: the page stacks and scrolls, as it
+   does below 600 pixels wide, rather than letting them overlap. */
+@media (min-width: 600px) and (max-height: 600px) {
+  .quiz-projection.room-stage:is(
+      [data-phase="results"],
+      [data-phase="finished"],
+      [data-phase="intermission"]
+    ) {
+    height: auto;
+    min-height: 100dvh;
+    grid-template-rows: auto auto auto;
+  }
+  .quiz-projection.room-stage:is(
+      [data-phase="results"],
+      [data-phase="finished"],
+      [data-phase="intermission"]
+    )
+    :is(.quiz-room-live, .room-results, .room-rank-layout > .room-pages) {
+    height: auto;
+  }
+  .quiz-projection .quiz-room-main:has(> .room-results) {
+    container-type: normal;
+  }
+  .quiz-projection .room-rank-layout:has(> .room-pages) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quiz-projection .room-rank-layout > .room-pages .room-pages-flow {
+    column-count: auto;
+    height: auto;
+  }
+}
+
+/* The explanation starts its own page, as on the phone. */
+.quiz-projection .room-answer {
+  break-before: column;
+  min-height: 100%;
+  display: grid;
+  align-content: safe center;
+  gap: var(--space-4);
+}
+.quiz-projection .room-answer p:not(.room-reveal-label) {
+  max-width: 55ch;
+  font-size: var(--room-body);
+  line-height: var(--line-height-body-sm);
+}
+/* Several images sit in an even grid instead of squeezing into one row. */
+.quiz-projection .quiz-media:has(> :nth-child(2)) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-3);
+  align-items: center;
+}
+.quiz-projection .quiz-media .quiz-image img {
+  inline-size: 100%;
+  max-block-size: 52dvh;
+  object-fit: contain;
+}
+
+.quiz-projection .rich-text {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 55ch;
+}
+.quiz-projection .rich-text p,
+.quiz-projection .rich-text ul {
+  margin: 0;
+  max-width: none;
+}
+.quiz-projection .rich-text ul {
+  padding-inline-start: var(--space-6);
+  list-style: disc;
+}
+.quiz-projection .rich-text li + li {
+  margin-block-start: var(--space-2);
+}
+
+/* On a large screen the text sits on the left and the images fill the
+   free space on the right, as large as the screen allows. */
+.quiz-projection .room-answer.has-media {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  column-gap: var(--space-8);
+  align-items: center;
+}
+.quiz-projection .room-answer > .room-reveal-label {
+  grid-column: 1 / -1;
+}
+.quiz-projection .room-answer-text {
+  display: grid;
+  gap: var(--space-4);
+  align-content: center;
+}
+.quiz-projection .room-answer-media {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+}
+.quiz-projection .room-answer-media .quiz-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  inline-size: 100%;
+  justify-items: center;
+}
+.quiz-projection .room-answer-media .quiz-image {
+  max-width: 100%;
+}
+.quiz-projection .room-answer-media .quiz-image img {
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: auto;
+  max-block-size: 58dvh;
+  object-fit: contain;
+}
+.quiz-projection
+  .room-answer-media
+  .quiz-media:has(> :nth-child(2))
+  .quiz-image
+  img {
+  max-block-size: 28dvh;
+}
+@media (max-width: 999.98px) {
+  .quiz-projection .room-answer.has-media {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

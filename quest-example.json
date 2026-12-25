@@ -1,0 +1,33 @@
+{
+  "quest_name": "Découverte de la Géométrie",
+  "description": "Une quête interactive pour explorer les formes géométriques et leurs propriétés",
+  "duration": 45,
+  "max_participants": 35,
+  "tasks": [
+    {
+      "title": "Identifier les triangles",
+      "description": "Trouvez 3 triangles différents dans la classe et prenez une photo",
+      "points": 10
+    },
+    {
+      "title": "Calculer un périmètre",
+      "description": "Mesurez et calculez le périmètre de votre bureau en centimètres",
+      "points": 15
+    },
+    {
+      "title": "Construire un rectangle",
+      "description": "Avec du matériel disponible, construisez un rectangle parfait et présentez-le",
+      "points": 20
+    },
+    {
+      "title": "Trouver des cercles",
+      "description": "Listez 5 objets circulaires dans votre environnement",
+      "points": 10
+    },
+    {
+      "title": "Défi bonus : Symétrie",
+      "description": "Créez une figure symétrique et expliquez son axe de symétrie",
+      "points": 25
+    }
+  ]
+}

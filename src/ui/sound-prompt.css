@@ -1,0 +1,58 @@
+/* La question du son, posée une fois à l'arrivée dans une partie.
+   Fenêtre native : le focus reste dedans et Échap répond « coupé ». */
+.sound-prompt {
+  inline-size: min(calc(100% - 2 * var(--space-4)), 420px);
+  max-block-size: calc(100dvh - 2 * var(--space-4));
+  margin: auto auto calc(var(--space-4) + env(safe-area-inset-bottom));
+  padding: var(--space-6);
+  border: 0;
+  border-radius: var(--radius-hero);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-floating);
+  text-align: center;
+  animation: sound-prompt-rise var(--motion-standard) var(--ease-out) both;
+}
+.sound-prompt::backdrop {
+  background: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  /* contrast: no text */
+}
+.sound-prompt h2 {
+  margin: 0;
+  font: var(--type-headline-md);
+}
+.sound-prompt p {
+  margin: var(--space-2) 0 0;
+  color: var(--color-muted);
+  font: var(--type-body-md);
+}
+/* L'un sous l'autre : aucun libellé ne se plie à 320 px. */
+.sound-prompt-actions {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: var(--space-6);
+}
+.sound-prompt .sound-prompt-advice {
+  color: var(--color-ink);
+  font: var(--type-label-md);
+}
+.sound-prompt-actions .button {
+  inline-size: 100%;
+  min-block-size: var(--height-control-large);
+}
+@keyframes sound-prompt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-4));
+  }
+}
+@media (min-width: 600px) {
+  .sound-prompt {
+    margin-block-end: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sound-prompt {
+    animation: none;
+  }
+}

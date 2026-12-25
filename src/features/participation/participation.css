@@ -1,0 +1,28 @@
+.participation-panel {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--quiz-line, var(--color-border));
+  border-radius: var(--radius-control);
+  background: var(--quiz-panel, var(--color-surface-subtle));
+  color: var(--quiz-ink, var(--color-ink));
+}
+.participation-panel h2,
+.participation-panel p {
+  margin: 0;
+}
+.participation-return-code > summary {
+  cursor: pointer;
+}
+.participation-return-code p {
+  margin-block: var(--space-3);
+}
+.participation-return-code code {
+  font: var(--type-headline-md);
+  letter-spacing: var(--letter-spacing-caption);
+}
+.participation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

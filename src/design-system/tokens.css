@@ -1,0 +1,182 @@
+/* Joumble's canonical runtime roles. Consumer guide: docs/design/system-2026-10-30/foundations/GUIDE.md */
+@font-face {
+  font-family: "Joumble Inter";
+  src: url("/fonts/InterVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --font-body: "Joumble Inter", Arial, sans-serif;
+  --color-surface: #fff;
+  --color-surface-subtle: #f7f7f6;
+  --color-surface-raised: #fff;
+  --color-ink: #202322;
+  --color-muted: #575e69;
+  --color-subtle: #69717d;
+  --color-border: #e5e7eb;
+  --color-border-strong: #858c94;
+  --color-action: #242725;
+  --color-action-hover: #3a3e3b;
+  --color-on-action: #fff;
+  --color-brand: #ce1757;
+  --color-brand-soft: #fff0f4;
+  --color-focus: #ce1757;
+  /* Focus in the manner Steven chose on December 3, 2026: a thin raspberry line
+     hugging the element, then a soft light ring around it. */
+  --focus-ring:
+    0 0 0 1px var(--color-focus),
+    0 0 0 4px color-mix(in srgb, var(--color-focus) 22%, transparent);
+  --focus-ring-field: 0 0 0 3px
+    color-mix(in srgb, var(--color-focus) 22%, transparent);
+  --color-success: #206a42;
+  --color-success-soft: #eaf5ee;
+  --color-warning: #755306;
+  --color-warning-soft: #fff5db;
+  --color-error: #a52d31;
+  --color-error-soft: #fff0ed;
+  --color-disabled: #575e69;
+  --color-disabled-surface: #eceeec;
+  --color-inverse: #202322;
+  --color-on-inverse: #fff;
+  --color-inverse-muted: #c7cbc9;
+  --color-inverse-raised: #303532;
+  --color-inverse-border: #626a65;
+  --color-inverse-accent: #ff91b5;
+  --color-inverse-focus: #ff91b5;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  /* Rayons : des formes franchement arrondies, rien d'anguleux. Contrôle pour
+     boutons et champs, tuile pour lignes et vignettes, panneau pour les cartes,
+     héros pour la carte principale d'un écran (code de partie, podium). */
+  --radius-control: 12px;
+  --radius-tile: 16px;
+  --radius-panel: 20px;
+  --radius-hero: 28px;
+  --radius-full: 9999px;
+  /* Mouvement : court et élastique pour les gestes, plus long pour un
+     changement d'ambiance. Le ressort ne sert qu'aux apparitions et aux choix. */
+  --motion-quick: 140ms;
+  --motion-standard: 280ms;
+  --motion-pop: 460ms;
+  --motion-scene: 700ms;
+  --ease-ui: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Fonds d'avatar, choisis par le participant, communs aux deux modes. */
+  --color-avatar-sun: #ffcf63;
+  --color-avatar-coral: #ffa079;
+  --color-avatar-sky: #8ed9ff;
+  --color-avatar-mint: #8fe3b3;
+  --color-avatar-violet: #c4adff;
+  --color-avatar-rose: #ffa9ce;
+  --color-avatar-ink: #172039;
+
+  /* Typographie. Grammaire : --<propriété>-<valeur ou rôle>. Dix tailles en rem
+     (1rem = 16px), nommées par leur valeur en pixels au réglage par défaut. */
+  --font-size-12: 0.75rem;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
+  --font-size-24: 1.5rem;
+  --font-size-32: 2rem;
+  --font-size-48: 3rem;
+  --font-size-64: 4rem;
+  --font-size-96: 6rem;
+  --font-weight-text: 400;
+  --font-weight-label: 600;
+  --font-weight-title: 750;
+  --font-weight-display: 800;
+  --line-height-display-xl: 1;
+  --line-height-display-lg: 1.05;
+  --line-height-display-md: 1.1;
+  --line-height-headline-lg: 1.2;
+  --line-height-headline-md: 1.25;
+  --line-height-headline-sm: 1.3;
+  --line-height-body-lg: 1.6;
+  --line-height-body-md: 1.6;
+  --line-height-body-sm: 1.5;
+  --line-height-label-lg: 1.25;
+  --line-height-label-md: 1.25;
+  --line-height-label-sm: 1.3;
+  --line-height-caption: 1.4;
+  --letter-spacing-display: -0.04em;
+  --letter-spacing-headline-lg: -0.035em;
+  --letter-spacing-headline-md: -0.03em;
+  --letter-spacing-headline-sm: -0.02em;
+
+  /* Rôles typographiques de DESIGN.md, à poser avec la propriété `font`.
+     `font` remet font-variant-numeric à zéro : écrire tabular-nums après, et
+     l'approche (--letter-spacing-*) à part. */
+  --type-display-xl: var(--font-weight-display) var(--font-size-96) /
+    var(--line-height-display-xl) var(--font-body);
+  --type-display-lg: var(--font-weight-display) var(--font-size-64) /
+    var(--line-height-display-lg) var(--font-body);
+  --type-display-md: var(--font-weight-display) var(--font-size-48) /
+    var(--line-height-display-md) var(--font-body);
+  --type-headline-lg: var(--font-weight-title) var(--font-size-32) /
+    var(--line-height-headline-lg) var(--font-body);
+  --type-headline-md: var(--font-weight-title) var(--font-size-24) /
+    var(--line-height-headline-md) var(--font-body);
+  --type-headline-sm: var(--font-weight-label) var(--font-size-20) /
+    var(--line-height-headline-sm) var(--font-body);
+  --type-body-lg: var(--font-weight-text) var(--font-size-18) /
+    var(--line-height-body-lg) var(--font-body);
+  --type-body-md: var(--font-weight-text) var(--font-size-16) /
+    var(--line-height-body-md) var(--font-body);
+  --type-body-sm: var(--font-weight-text) var(--font-size-14) /
+    var(--line-height-body-sm) var(--font-body);
+  --type-label-lg: var(--font-weight-label) var(--font-size-16) /
+    var(--line-height-label-lg) var(--font-body);
+  --type-label-md: var(--font-weight-label) var(--font-size-14) /
+    var(--line-height-label-md) var(--font-body);
+  --type-label-sm: var(--font-weight-label) var(--font-size-12) /
+    var(--line-height-label-sm) var(--font-body);
+  --type-caption: var(--font-weight-text) var(--font-size-12) /
+    var(--line-height-caption) var(--font-body);
+
+  /* Hauteurs minimales, jamais fixes : contrôle, action principale du joueur,
+     choix de réponse. Aucune autre hauteur minimale de contrôle. */
+  --height-control: 44px;
+  --height-control-large: 56px;
+  --height-answer: 64px;
+
+  /* Largeurs de gabarit : colonne du joueur, page en plage étendue. */
+  --width-player: 480px;
+  --width-page: 1200px;
+
+  /* Points de rupture. CSS n'accepte pas de variable dans une requête média :
+     écrire les deux seuils en dur, et aucun autre.
+       compacte  : (max-width: 599.98px)
+       moyenne   : (min-width: 600px) and (max-width: 999.98px)
+       étendue   : (min-width: 1000px)
+     Un composant qui s'adapte à sa place le fait par une requête de conteneur. */
+
+  /* Empilement : quatre niveaux, aucun z-index hors de cette liste. */
+  --layer-base: 0;
+  --layer-bar: 10;
+  --layer-overlay: 20;
+  --layer-modal: 30;
+
+  /* Une seule ombre, pour ce qui flotte au-dessus de la page (menu, boîte de
+     dialogue, notification). Jamais sur un bloc posé dans la page. */
+  --shadow-floating: 0 8px 24px
+    color-mix(in srgb, var(--color-ink) 16%, transparent);
+
+  /* Transitional aliases, not a new color vocabulary for feature CSS. */
+  --blue: var(--color-action);
+  --navy: var(--color-ink);
+  --yellow: var(--color-brand-soft);
+  --pale: var(--color-surface-subtle);
+  --muted: var(--color-muted);
+  --border: var(--color-border);
+  --danger: var(--color-error);
+}

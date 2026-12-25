@@ -1,0 +1,349 @@
+.organizer-control,
+.quiz-control .quiz-console-body {
+  max-inline-size: var(--width-page);
+  margin-inline: auto;
+}
+.control-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  margin-block: var(--space-8) var(--space-4);
+}
+.control-title h1 {
+  font: var(--type-headline-lg);
+  letter-spacing: var(--letter-spacing-headline-lg);
+  flex: 1 1 18ch;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.conductor-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-bar);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  color: var(--color-ink);
+}
+.conductor-state,
+.conductor-actions,
+.control-views,
+.control-person {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.control-views {
+  gap: var(--space-2);
+  margin-block: var(--space-6) var(--space-8);
+}
+.control-views .button {
+  padding-inline: var(--space-4);
+  font: var(--type-label-lg);
+}
+.control-views .button[aria-pressed="true"],
+.control-views .button[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--color-ink);
+  color: var(--color-surface);
+  border-color: var(--color-ink);
+}
+.control-panel,
+.control-stack {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.control-stack {
+  gap: var(--space-6);
+}
+.control-panel {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.control-panel h2 {
+  font: var(--type-headline-md);
+  letter-spacing: var(--letter-spacing-headline-md);
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.control-panel p,
+.control-list,
+.control-people .review-card {
+  margin: 0;
+}
+.conductor-layout,
+.control-people {
+  display: grid;
+  align-items: start;
+  gap: var(--space-6);
+}
+.control-people {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 32ch), 1fr));
+}
+/* One request under the other: when one is decided, the next ones move up in
+   place instead of jumping from one column to another. */
+.control-reviews {
+  grid-template-columns: minmax(0, 72ch);
+}
+.control-person {
+  flex-wrap: nowrap;
+}
+.control-person > div,
+.control-task > span:last-child {
+  min-width: 0;
+}
+.control-notice {
+  margin-block: var(--space-4);
+  color: var(--color-muted);
+}
+.control-list {
+  list-style: none;
+  padding: 0;
+}
+.control-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+}
+.control-list li + li {
+  border-block-start: 1px solid var(--color-border);
+}
+.control-list li > :last-child {
+  max-inline-size: 100%;
+  flex-shrink: 0;
+}
+.control-person h2 {
+  font: var(--type-headline-sm);
+}
+.control-list small,
+.control-person small {
+  display: block;
+  font: var(--type-body-sm);
+  color: var(--color-muted);
+}
+.control-invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.control-invite > div {
+  flex: 1 1 14ch;
+  min-width: 0;
+}
+.control-invite .join-code {
+  display: block;
+  font: var(--type-headline-lg);
+  margin-block: var(--space-2);
+}
+.control-invite a {
+  text-decoration: underline;
+}
+.control-review {
+  min-width: 0;
+  scroll-margin-block-start: var(--space-24);
+}
+.control-review .review-card {
+  margin: 0;
+}
+.control-people {
+  margin-block-start: var(--space-6);
+}
+@media (min-width: 1000px) {
+  .conductor-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+  .control-panel {
+    padding: var(--space-6);
+  }
+}
+.control-shell-heading,
+.control-workspace {
+  width: min(100%, var(--width-page));
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+.control-shell-heading,
+.control-shell-heading > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.control-shell-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-block: var(--space-3);
+}
+.control-shell-heading .back {
+  margin: 0;
+}
+.control-workspace {
+  container: conductor / inline-size;
+  padding-block-end: var(--space-12);
+}
+@media (min-width: 1000px) {
+  .control-shell-heading,
+  .control-workspace {
+    padding-inline: var(--space-8);
+  }
+}
+.review-adjust > summary {
+  min-height: var(--height-control);
+  align-content: center;
+  cursor: pointer;
+  font: var(--type-label-md);
+  color: var(--color-muted);
+}
+.organizer-control .control-review .review-card {
+  margin-block-start: 0;
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+.organizer-control .control-review :is(h3, p, .actions) {
+  margin: 0;
+}
+.control-task {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.control-task small {
+  display: block;
+  margin-block-start: var(--space-1);
+}
+.control-task svg {
+  display: block;
+  width: var(--space-4);
+  height: var(--space-4);
+  color: var(--color-muted);
+}
+.control-task [data-state="accepted"] svg {
+  color: var(--color-success);
+}
+.control-task [data-state="pending"] svg {
+  color: var(--color-warning);
+}
+.control-task [data-state="refused"] svg {
+  color: var(--color-error);
+}
+.control-list li > .control-task {
+  flex-shrink: 1;
+}
+@media (max-width: 599.98px) {
+  .control-shell-heading,
+  .control-shell-heading > div:first-child {
+    gap: var(--space-2);
+  }
+  .control-shell-heading .languages {
+    flex-wrap: nowrap;
+  }
+  .control-shell-heading .brand.small {
+    font-size: var(--font-size-18);
+  }
+  .conductor-state {
+    width: 100%;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+  .conductor-actions {
+    gap: var(--space-2);
+  }
+  .conductor-bar .conductor-actions {
+    width: 100%;
+  }
+  .conductor-bar .conductor-actions .button {
+    white-space: normal;
+    flex: 1 1 min-content;
+    padding-inline: var(--space-2);
+  }
+  .control-title {
+    margin-block-start: var(--space-6);
+  }
+  .control-views {
+    margin-block: var(--space-4) var(--space-6);
+  }
+  .control-views .button {
+    padding-inline: var(--space-2);
+  }
+}
+
+@container conductor (min-width: 54rem) {
+  .control-title h1 {
+    font: var(--type-display-md);
+    letter-spacing: var(--letter-spacing-display);
+  }
+  .conductor-layout {
+    gap: var(--space-8);
+  }
+}
+@container conductor (max-width: 30rem) {
+  .control-title h1 {
+    flex-basis: 100%;
+  }
+  .control-views .button,
+  .conductor-actions .button {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  .control-list li {
+    flex-wrap: wrap;
+  }
+  .control-list li > .control-task {
+    flex: 1 1 9rem;
+  }
+}
+@container conductor (max-width: 14rem) {
+  /* With enlarged text, a pinned command bar can cover most of the viewport. */
+  .conductor-bar {
+    position: static;
+  }
+  .conductor-bar .conductor-actions .button {
+    flex-basis: 100%;
+  }
+}
+.organizer-control .control-review .review-person strong {
+  font: var(--type-label-lg);
+  overflow-wrap: anywhere;
+}
+.organizer-control .control-review .review-person small,
+.organizer-control .control-review .review-card > p {
+  font: var(--type-body-sm);
+}
+.organizer-control .control-review .review-card > p {
+  font-variant-numeric: tabular-nums;
+}
+.organizer-control .control-review .review-card h3 {
+  font: var(--type-headline-sm);
+  margin-block-start: var(--space-2);
+  overflow-wrap: anywhere;
+}
+.organizer-control .review-adjust .field,
+.organizer-control .control-review .review-card > .actions {
+  margin-block-start: var(--space-2);
+}
+.organizer-control .review-adjust .field > :is(input, textarea) {
+  font: var(--type-body-md);
+  inline-size: 100%;
+}
+.control-workspace
+  :is(.control-person, .control-task, .review-person, .control-list li) {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}

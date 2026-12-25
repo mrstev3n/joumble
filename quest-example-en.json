@@ -1,0 +1,23 @@
+{
+  "quest_name": "Geography Challenge",
+  "description": "An interactive quest to explore world geography and cultures",
+  "duration": 30,
+  "max_participants": 40,
+  "tasks": [
+    {
+      "title": "Locate 5 European capitals",
+      "description": "Find and list 5 European capital cities on a map",
+      "points": 15
+    },
+    {
+      "title": "Identify flags",
+      "description": "Match 10 country flags to their respective countries",
+      "points": 20
+    },
+    {
+      "title": "Compare continents",
+      "description": "Create a comparison chart of continent sizes",
+      "points": 25
+    }
+  ]
+}
