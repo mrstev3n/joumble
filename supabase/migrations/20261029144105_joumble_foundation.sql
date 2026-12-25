@@ -448,3 +448,4 @@ revoke all on function public.joumble_profile(),public.joumble_list(),public.jou
 grant execute on function public.joumble_profile(),public.joumble_list(),public.joumble_snapshot(text),public.joumble_command(text,jsonb,uuid) to authenticated;
 
 grant execute on function public.joumble_projection(text) to anon,authenticated;
+

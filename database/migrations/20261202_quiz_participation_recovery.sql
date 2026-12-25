@@ -72,3 +72,4 @@ begin
   select gid,player_id,question_id,body from changed
   on conflict(game_id,player_id,question_id) do update set body=excluded.body;
 end$$;
+

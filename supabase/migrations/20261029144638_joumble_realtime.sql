@@ -50,3 +50,4 @@ revoke all on function joumble.notify_session() from public;
 drop trigger if exists joumble_session_changed on joumble.sessions;
 
 create trigger joumble_session_changed after update on joumble.sessions for each row execute function joumble.notify_session();
+
